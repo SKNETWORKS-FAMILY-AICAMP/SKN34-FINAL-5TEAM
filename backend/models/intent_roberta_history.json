@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "labels": [
+      "listing",
+      "term",
+      "api",
+      "market_report",
+      "my_report",
+      "other"
+    ],
+    "base_model": "klue/roberta-base",
+    "best_epoch": 2,
+    "best_val_macro_f1": 1.0,
+    "n_train": 917,
+    "n_val": 163,
+    "hyperparams": {
+      "max_len": 64,
+      "batch_size": 16,
+      "lr": 3e-05,
+      "epochs": 6,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01,
+      "patience": 2,
+      "val_ratio": 0.15,
+      "seed": 42
+    },
+    "trained_at": "2026-10-29T05:47:47",
+    "train_seconds": 710
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.4125,
+      "val_loss": 0.269,
+      "val_accuracy": 0.9939,
+      "val_macro_f1": 0.9938,
+      "elapsed_sec": 211
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1019,
+      "val_loss": 0.0159,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0,
+      "elapsed_sec": 400
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0172,
+      "val_loss": 0.0077,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0,
+      "elapsed_sec": 573
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0086,
+      "val_loss": 0.0064,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0,
+      "elapsed_sec": 710
+    }
+  ]
+}

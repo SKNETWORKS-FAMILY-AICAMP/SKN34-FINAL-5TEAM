@@ -1,0 +1,199 @@
+{
+  "tuned_at": "2026-10-19",
+  "설명": "학습 기간 안 가장 최근 연도를 검증용으로 쓴 조기 종료 MAE. 2025~ 검증 기간은 사용하지 않음",
+  "n_train_rows": 5999,
+  "trials": [
+    {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "hidden": [
+        128,
+        64
+      ],
+      "val_MAE": 12.999,
+      "best_epoch": 3,
+      "epochs_run": 33
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "hidden": [
+        128,
+        64
+      ],
+      "val_MAE": 13.026,
+      "best_epoch": 6,
+      "epochs_run": 36
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "dropout": 0.1,
+      "hidden": [
+        128,
+        64
+      ],
+      "val_MAE": 13.033,
+      "best_epoch": 6,
+      "epochs_run": 36
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "dropout": 0.1,
+      "hidden": [
+        128,
+        64
+      ],
+      "val_MAE": 13.049,
+      "best_epoch": 3,
+      "epochs_run": 33
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "dropout": 0.3,
+      "hidden": [
+        128,
+        64
+      ],
+      "val_MAE": 13.209,
+      "best_epoch": 3,
+      "epochs_run": 33
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "dropout": 0.3,
+      "hidden": [
+        128,
+        64
+      ],
+      "val_MAE": 13.21,
+      "best_epoch": 3,
+      "epochs_run": 33
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "dropout": 0.3,
+      "hidden": [
+        128,
+        64
+      ],
+      "val_MAE": 13.252,
+      "best_epoch": 6,
+      "epochs_run": 36
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "hidden": [
+        64,
+        32
+      ],
+      "val_MAE": 13.259,
+      "best_epoch": 3,
+      "epochs_run": 33
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "dropout": 0.3,
+      "hidden": [
+        64,
+        32
+      ],
+      "val_MAE": 13.27,
+      "best_epoch": 7,
+      "epochs_run": 37
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "dropout": 0.1,
+      "hidden": [
+        64,
+        32
+      ],
+      "val_MAE": 13.272,
+      "best_epoch": 11,
+      "epochs_run": 41
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "dropout": 0.3,
+      "hidden": [
+        64,
+        32
+      ],
+      "val_MAE": 13.277,
+      "best_epoch": 7,
+      "epochs_run": 37
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "dropout": 0.3,
+      "hidden": [
+        128,
+        64
+      ],
+      "val_MAE": 13.277,
+      "best_epoch": 6,
+      "epochs_run": 36
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "hidden": [
+        64,
+        32
+      ],
+      "val_MAE": 13.287,
+      "best_epoch": 11,
+      "epochs_run": 41
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "dropout": 0.1,
+      "hidden": [
+        64,
+        32
+      ],
+      "val_MAE": 13.288,
+      "best_epoch": 3,
+      "epochs_run": 33
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "dropout": 0.3,
+      "hidden": [
+        64,
+        32
+      ],
+      "val_MAE": 13.43,
+      "best_epoch": 15,
+      "epochs_run": 45
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "dropout": 0.3,
+      "hidden": [
+        64,
+        32
+      ],
+      "val_MAE": 13.459,
+      "best_epoch": 15,
+      "epochs_run": 45
+    }
+  ]
+}

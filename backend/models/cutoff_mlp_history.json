@@ -1,0 +1,204 @@
+{
+  "설명": "검증 기간(2025~) 비교 때 학습한 MLP의 에폭별 오차. val은 학습 데이터 안의 가장 최근 연도(조기 종료용)",
+  "params": {
+    "batch_size": 128,
+    "dropout": 0.1,
+    "emb_dim": 8,
+    "hidden": [
+      128,
+      64
+    ],
+    "lr": 0.0003,
+    "max_epochs": 400,
+    "patience": 30,
+    "random_state": 42,
+    "region_col": 0,
+    "weight_decay": 0.01,
+    "year_col": 15
+  },
+  "n_train_rows": 5260,
+  "n_val_rows": 739,
+  "best_epoch": 6,
+  "history": [
+    {
+      "epoch": 1,
+      "train_MAE": 14.184,
+      "val_MAE": 14.32
+    },
+    {
+      "epoch": 2,
+      "train_MAE": 13.355,
+      "val_MAE": 13.546
+    },
+    {
+      "epoch": 3,
+      "train_MAE": 13.022,
+      "val_MAE": 13.195
+    },
+    {
+      "epoch": 4,
+      "train_MAE": 12.823,
+      "val_MAE": 13.096
+    },
+    {
+      "epoch": 5,
+      "train_MAE": 12.665,
+      "val_MAE": 13.241
+    },
+    {
+      "epoch": 6,
+      "train_MAE": 12.494,
+      "val_MAE": 13.026
+    },
+    {
+      "epoch": 7,
+      "train_MAE": 12.272,
+      "val_MAE": 13.238
+    },
+    {
+      "epoch": 8,
+      "train_MAE": 12.162,
+      "val_MAE": 13.625
+    },
+    {
+      "epoch": 9,
+      "train_MAE": 12.104,
+      "val_MAE": 13.724
+    },
+    {
+      "epoch": 10,
+      "train_MAE": 12.008,
+      "val_MAE": 13.81
+    },
+    {
+      "epoch": 11,
+      "train_MAE": 11.909,
+      "val_MAE": 13.778
+    },
+    {
+      "epoch": 12,
+      "train_MAE": 11.902,
+      "val_MAE": 13.924
+    },
+    {
+      "epoch": 13,
+      "train_MAE": 11.786,
+      "val_MAE": 13.762
+    },
+    {
+      "epoch": 14,
+      "train_MAE": 11.748,
+      "val_MAE": 14.257
+    },
+    {
+      "epoch": 15,
+      "train_MAE": 11.759,
+      "val_MAE": 13.938
+    },
+    {
+      "epoch": 16,
+      "train_MAE": 11.622,
+      "val_MAE": 14.297
+    },
+    {
+      "epoch": 17,
+      "train_MAE": 11.537,
+      "val_MAE": 14.261
+    },
+    {
+      "epoch": 18,
+      "train_MAE": 11.558,
+      "val_MAE": 14.3
+    },
+    {
+      "epoch": 19,
+      "train_MAE": 11.571,
+      "val_MAE": 14.819
+    },
+    {
+      "epoch": 20,
+      "train_MAE": 11.485,
+      "val_MAE": 14.662
+    },
+    {
+      "epoch": 21,
+      "train_MAE": 11.465,
+      "val_MAE": 14.66
+    },
+    {
+      "epoch": 22,
+      "train_MAE": 11.48,
+      "val_MAE": 15.078
+    },
+    {
+      "epoch": 23,
+      "train_MAE": 11.518,
+      "val_MAE": 14.458
+    },
+    {
+      "epoch": 24,
+      "train_MAE": 11.35,
+      "val_MAE": 14.879
+    },
+    {
+      "epoch": 25,
+      "train_MAE": 11.46,
+      "val_MAE": 14.875
+    },
+    {
+      "epoch": 26,
+      "train_MAE": 11.304,
+      "val_MAE": 15.018
+    },
+    {
+      "epoch": 27,
+      "train_MAE": 11.258,
+      "val_MAE": 15.033
+    },
+    {
+      "epoch": 28,
+      "train_MAE": 11.278,
+      "val_MAE": 14.95
+    },
+    {
+      "epoch": 29,
+      "train_MAE": 11.229,
+      "val_MAE": 15.492
+    },
+    {
+      "epoch": 30,
+      "train_MAE": 11.285,
+      "val_MAE": 15.331
+    },
+    {
+      "epoch": 31,
+      "train_MAE": 11.261,
+      "val_MAE": 14.719
+    },
+    {
+      "epoch": 32,
+      "train_MAE": 11.192,
+      "val_MAE": 15.18
+    },
+    {
+      "epoch": 33,
+      "train_MAE": 11.091,
+      "val_MAE": 15.225
+    },
+    {
+      "epoch": 34,
+      "train_MAE": 11.147,
+      "val_MAE": 15.217
+    },
+    {
+      "epoch": 35,
+      "train_MAE": 11.133,
+      "val_MAE": 15.188
+    },
+    {
+      "epoch": 36,
+      "train_MAE": 11.146,
+      "val_MAE": 15.504
+    }
+  ]
+}

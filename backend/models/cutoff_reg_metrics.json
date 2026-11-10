@@ -1,0 +1,152 @@
+{
+  "trained_at": "2026-10-19",
+  "n_rows": 7038,
+  "n_train": 5999,
+  "n_test": 1039,
+  "n_test_compared": 1039,
+  "train_years": "2020~2024",
+  "test_years": "2025~2026",
+  "target_mean": 42.66,
+  "target_std": 19.62,
+  "results": {
+    "베이스라인 (직전 3년 평균)": {
+      "MAE": 14.54,
+      "RMSE": 18.45,
+      "R2": 0.332,
+      "band_agreement": 0.6625,
+      "coverage": 1.0
+    },
+    "Ridge 선형회귀": {
+      "MAE": 13.91,
+      "RMSE": 17.63,
+      "R2": 0.39,
+      "band_agreement": 0.6777,
+      "coverage": 1.0,
+      "MAE_all_test": 13.91
+    },
+    "랜덤포레스트": {
+      "MAE": 14.52,
+      "RMSE": 18.42,
+      "R2": 0.335,
+      "band_agreement": 0.6589,
+      "coverage": 1.0,
+      "MAE_all_test": 14.52
+    },
+    "그래디언트 부스팅": {
+      "MAE": 13.07,
+      "RMSE": 17.75,
+      "R2": 0.382,
+      "band_agreement": 0.6974,
+      "coverage": 1.0,
+      "MAE_all_test": 13.07
+    },
+    "PyTorch MLP (딥러닝)": {
+      "MAE": 13.49,
+      "RMSE": 17.29,
+      "R2": 0.414,
+      "band_agreement": 0.6837,
+      "coverage": 1.0,
+      "MAE_all_test": 13.49,
+      "best_epoch": 6,
+      "epochs_run": 36,
+      "early_stop_val_MAE": 13.026
+    }
+  },
+  "best_model": "그래디언트 부스팅",
+  "importance": [
+    {
+      "feature": "region",
+      "mae_increase": 3.049
+    },
+    {
+      "feature": "hist_sigungu",
+      "mae_increase": 1.641
+    },
+    {
+      "feature": "sale_price",
+      "mae_increase": 0.761
+    },
+    {
+      "feature": "price_per_exclusive_sqm",
+      "mae_increase": 0.76
+    },
+    {
+      "feature": "general_supply_count",
+      "mae_increase": 0.536
+    },
+    {
+      "feature": "exclusive_area_sqm",
+      "mae_increase": 0.366
+    },
+    {
+      "feature": "hist_region_area",
+      "mae_increase": 0.246
+    },
+    {
+      "feature": "is_price_capped",
+      "mae_increase": 0.188
+    },
+    {
+      "feature": "hist_n_region_area",
+      "mae_increase": 0.103
+    },
+    {
+      "feature": "unit_count",
+      "mae_increase": 0.072
+    },
+    {
+      "feature": "is_speculative_area",
+      "mae_increase": 0.012
+    },
+    {
+      "feature": "is_private",
+      "mae_increase": 0.0
+    },
+    {
+      "feature": "year",
+      "mae_increase": 0.0
+    },
+    {
+      "feature": "is_public_housing_district",
+      "mae_increase": -0.004
+    },
+    {
+      "feature": "is_adjusted_area",
+      "mae_increase": -0.042
+    },
+    {
+      "feature": "hist_region",
+      "mae_increase": -0.236
+    }
+  ],
+  "by_year": {
+    "2025": {
+      "n": 534,
+      "baseline_MAE": 15.21,
+      "model_MAE": 13.46
+    },
+    "2026": {
+      "n": 505,
+      "baseline_MAE": 13.83,
+      "model_MAE": 12.67
+    }
+  },
+  "features": [
+    "region",
+    "exclusive_area_sqm",
+    "sale_price",
+    "price_per_exclusive_sqm",
+    "general_supply_count",
+    "unit_count",
+    "is_private",
+    "is_speculative_area",
+    "is_adjusted_area",
+    "is_price_capped",
+    "is_public_housing_district",
+    "hist_region",
+    "hist_region_area",
+    "hist_sigungu",
+    "hist_n_region_area",
+    "year"
+  ]
+}

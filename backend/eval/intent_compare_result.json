@@ -1,0 +1,40 @@
+{
+  "tfidf": {
+    "모델": "TF-IDF + 로지스틱 회귀 (ML 기준)",
+    "정확도(%)": 90.8,
+    "macro-F1(%)": 90.6,
+    "문장당 응답 시간(ms)": 0.4
+  },
+  "roberta": {
+    "모델": "klue/roberta-base 파인튜닝 (DL)",
+    "정확도(%)": 95.8,
+    "macro-F1(%)": 95.7,
+    "문장당 응답 시간(ms)": 45.4
+  },
+  "종류별 F1(%)": {
+    "listing": {
+      "tfidf": 78.0,
+      "roberta": 93.0
+    },
+    "term": {
+      "tfidf": 90.5,
+      "roberta": 95.0
+    },
+    "api": {
+      "tfidf": 97.6,
+      "roberta": 100.0
+    },
+    "market_report": {
+      "tfidf": 97.6,
+      "roberta": 97.6
+    },
+    "my_report": {
+      "tfidf": 100.0,
+      "roberta": 100.0
+    },
+    "other": {
+      "tfidf": 80.0,
+      "roberta": 88.9
+    }
+  }
+}

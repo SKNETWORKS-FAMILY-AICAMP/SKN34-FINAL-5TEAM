@@ -1,0 +1,5 @@
+# 용량이 큰 RoBERTa 가중치(약 420MB)와 Hugging Face 캐시는 올리지 않는다.
+# python -m scripts.train_intent_roberta 로 다시 만든다. joblib 모델 파일과 지표 JSON은 올린다.
+intent_roberta/
+notice_roberta/
+.hf_cache/

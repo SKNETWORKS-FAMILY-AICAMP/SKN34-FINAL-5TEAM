@@ -45,6 +45,7 @@ class Settings(BaseSettings):
     frontend_url: str = "http://localhost:3000"  # OAuth 후 돌아갈 프론트 주소
     oauth_state_secret: str = "change-me-in-production"
     odsay_api_key: str = ""  # 대중교통 경로 (ODsay LAB, 서버용 키)
+    intent_model: str = "auto"  # 질문 분류 모델: auto(학습된 RoBERTa가 있으면 RoBERTa) | roberta | tfidf
 
 
 settings = Settings()
