@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.errors import install_error_handling
 from app.core.logging_setup import setup_logging
+from app.api.routes import chat, graph
 from app.data_pipeline.scheduler import start_scheduler, stop_scheduler
 
 setup_logging(settings.log_level)
@@ -33,6 +34,9 @@ install_error_handling(app)
 
 # 2주차(10/30) 범위: 데이터 수집·DB 설계·실행 환경과 화면 설계까지.
 # 추천·대출·진단 등 웹앱 API(3주차~), ML/DL(4주차), 벡터DB·RAG(4주차), LLM 에이전트(5주차)는 해당 주차에 추가한다.
+# 5주차: LLM 활용 챗봇 (POST /chat/ — Vector · Graph · Hybrid RAG → 바로 추출 → 자체 sLLM → EXAONE) · 그래프 확인 API
+app.include_router(chat.router)
+app.include_router(graph.router)
 
 app.add_middleware(
     CORSMiddleware,

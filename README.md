@@ -18,6 +18,7 @@
 | 모델링 및 평가 | AI 시스템 아키텍처 (10/30) | `docs/` 아키텍처 문서 |
 | 모델 배포 | 화면설계서 · 시스템 구성도 (10/30) | 화면 프로토타입 `frontend/public/prototype/`, Docker 실행 환경 |
 | 데이터 전처리 | 학습한 ML/DL 모델 (4주차, 11/13) | 모델 파일 `backend/models/` (사용법 [`backend/models/README.md`](backend/models/README.md)), 학습 · 추론 코드 `backend/app/services/`, 학습 · 평가 스크립트 `backend/scripts/`, 시험 데이터 `backend/eval/` |
+| 모델링 및 평가 | LLM 활용 소프트웨어 · 자체 sLLM (5주차, 11/20) | 챗봇 흐름 `backend/app/services/chat_graph.py` (Vector `vector_store.py` · Graph `graph_*.py` · Hybrid RAG `listing_rag.py` · 최종 응답 `answer_router.py`), API `backend/app/api/routes/chat.py`, 자체 sLLM [`backend/sllm/`](backend/sllm/README.md), 채점 `backend/scripts/eval_llm_answers.py` · `backend/eval/` |
 
 다음 주차에 추가하는 것: 추천·대출·진단 등 웹앱 API(3주차~), 데이터 전처리·ML/DL 학습(3~4주차), 벡터DB·RAG(4주차), LLM 에이전트(5주차), 영어 화면 번역.
 그래서 지금 화면은 디자인과 흐름을 보여 주는 단계이고, 서버 데이터가 필요한 부분(공고·추천·대출·AI 답변)은 비어 있거나 오류 안내가 나온다. 백엔드는 `/health`와 데이터 수집 스케줄러만 동작한다.
@@ -113,6 +114,7 @@ Following the deliverables plan, this repository contains only the code and docu
 | Modelling & evaluation | AI system architecture (30 Oct) | Architecture documents in `docs/` |
 | Deployment | Screen design, system diagram (30 Oct) | Screen prototype `frontend/public/prototype/`, Docker setup |
 | Pre-processing | Trained ML/DL models (week 4, 13 Nov) | Model files in `backend/models/` (usage: [`backend/models/README.md`](backend/models/README.md)), training and inference code in `backend/app/services/`, training and evaluation scripts in `backend/scripts/`, test sets in `backend/eval/` |
+| Modelling & evaluation | LLM software · in-house sLLM (week 5, 20 Nov) | Chat flow in `backend/app/services/chat_graph.py` (vector `vector_store.py`, graph `graph_*.py`, hybrid RAG `listing_rag.py`, final answer `answer_router.py`), API in `backend/app/api/routes/chat.py`, in-house sLLM in [`backend/sllm/`](backend/sllm/README.md), scoring in `backend/scripts/eval_llm_answers.py` and `backend/eval/` |
 
 Added in later weeks: web-app APIs for recommendations, loans and checks (week 3+), pre-processing and ML/DL training (weeks 3–4), vector DB and RAG (week 4), LLM agents (week 5) and English screen translation.
 So the screens currently show the design and flow; parts that need server data (listings, recommendations, loans, AI answers) are empty or show an error notice. The backend runs only `/health` and the data-collection scheduler.

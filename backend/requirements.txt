@@ -22,3 +22,5 @@ langgraph==1.2.14
 torch==2.5.1
 # 딥러닝(질문 의도 분류): klue/roberta-base 파인튜닝
 transformers==4.46.3
+# 그래프 DB (5주차): Neo4j 공식 드라이버
+neo4j==5.28.2

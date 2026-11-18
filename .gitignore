@@ -29,3 +29,9 @@ Claude outputs/
 
 # RAG 벡터 DB (python -m scripts.build_vector_index 로 각자 만든다)
 backend/data/
+
+# 자체 sLLM: GGUF·체크포인트는 용량이 커서 올리지 않는다 (Colab 노트북으로 다시 만든다)
+backend/sllm/ollama/*.gguf
+backend/sllm/**/cheongyak-sllm-merged/
+backend/sllm/**/cheongyak-sllm-ckpt/
+backend/sllm/sllm_dataset.zip

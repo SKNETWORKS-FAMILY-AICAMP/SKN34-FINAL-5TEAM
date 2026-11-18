@@ -16,12 +16,19 @@ services:
     build: ./backend
     environment:
       DATABASE_URL: postgresql+psycopg2://cheongyak:cheongyak@db:5432/cheongyak
+      # 5주차: 벡터 DB는 Docker 볼륨, 그래프 DB는 neo4j 서비스
+      VECTOR_DB_PATH: /vectordb
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: cheongyak-graph
     ports:
       - "8000:8000"
     depends_on:
       - db
+      - neo4j
     volumes:
       - ./backend:/app
+      - vectordb_data:/vectordb
 
   frontend:
     build: ./frontend
@@ -37,5 +44,37 @@ services:
       - ./frontend:/app
       - /app/node_modules
 
+  # ---- 5주차: 그래프 DB (공고 → 주택 유형 → 자격 기준 · 특별공급 · 서류) ----
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/cheongyak-graph
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    ports:
+      - "7474:7474"   # Neo4j Browser
+      - "7687:7687"   # Bolt (백엔드가 접속)
+    volumes:
+      - neo4j_data:/data
+
+  # ---- 5주차: 로컬 LLM (docker compose --profile llm up -d ollama) ----
+  # backend/.env: LLM_BASE_URL=http://ollama:11434/v1 , LLM_MODEL=exaone3.5:7.8b , LLM_FAST_MODEL=cheongyak-sllm
+  ollama:
+    image: ollama/ollama:0.12.3
+    profiles: ["llm"]
+    ports:
+      - "11434:11434"
+    environment:
+      OLLAMA_KEEP_ALIVE: "30m"          # 모델을 메모리에 올려 둔다
+      OLLAMA_MAX_LOADED_MODELS: "2"     # sLLM + 큰 모델을 함께 올려 둔다
+    volumes:
+      - ollama_data:/root/.ollama
+      # 직접 학습한 sLLM: ollama create cheongyak-sllm -f /sllm/Modelfile
+      - ./backend/sllm/ollama:/sllm:ro
+
 volumes:
   postgres_data:
+  vectordb_data:
+  neo4j_data:
+  ollama_data:
