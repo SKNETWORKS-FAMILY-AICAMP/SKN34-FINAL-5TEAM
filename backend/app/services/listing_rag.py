@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 from collections import OrderedDict
 from dataclasses import dataclass
@@ -35,6 +36,11 @@ FIELD_SIMILARITY_THRESHOLD = 0.08
 DENSE_ACCEPT = 0.47
 LEXICAL_ACCEPT = 0.08
 RRF_K = 60  # 순위 합치기 상수. 클수록 순위 차이의 영향이 작아진다
+
+# 연락처 질문: "문의할 수 있는 전화번호가 뭐야?"는 의미 · 글자 유사도가 낮아 거절되기 쉽다.
+# 질문이 연락처를 묻고 공고문 조각에 전화번호가 있으면 그 조각을 근거로 쓴다
+CONTACT_QUESTION = re.compile(r"전화|연락처|문의\s*(?:처|번호|할|하려|는)|콜\s*센터|상담\s*(?:센터|번호)")
+PHONE_NUMBER = re.compile(r"(?<!\d)(?:1[5-9]\d{2}-\d{4}|0\d{1,2}[-)]\s?\d{3,4}-\d{4})(?!\d)")
 
 
 @dataclass
@@ -135,9 +141,14 @@ def _search_notice(question: str, listing: Listing) -> tuple[list[Passage], str]
     scores = notice_scores(question, getattr(listing, "source", None), getattr(listing, "external_id", None))
     if scores is None:
         return None
-    if not has_evidence(scores):
+    fused = fuse_ranks(scores.dense, scores.lexical)
+    contact = [i for i, chunk in enumerate(scores.chunks) if PHONE_NUMBER.search(chunk)] if CONTACT_QUESTION.search(question) else []
+    if contact:   # 전화번호가 든 조각을 순위 맨 앞으로 (그 안에서는 원래 순위대로)
+        fused = fused.copy()
+        fused[contact] += fused.max() + 1
+    elif not has_evidence(scores):
         return [], "notice-hybrid"  # 근거가 없다
-    order = np.argsort(-fuse_ranks(scores.dense, scores.lexical))[:TOP_K]
+    order = np.argsort(-fused)[:TOP_K]
     return [Passage(text=scores.chunks[i], score=float(scores.dense[i])) for i in order], "notice-hybrid"
 
 

@@ -53,13 +53,24 @@ def money_values(text: str) -> set[int]:
     return values
 
 
+_DATE = re.compile(r"(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
+
+
+def date_values(text: str) -> set[tuple[int, int, int]]:
+    """글 안의 날짜를 (년, 월, 일)로 ("2026.08.18" = "2026년 8월 18일" = "2026. 8. 18")."""
+    return {(int(y), int(m), int(d)) for y, m, d in _DATE.findall(text)}
+
+
 def answer_matches(expected: str, answer: str) -> bool:
     """정답 값이 답에 들어 있는가. 띄어쓰기를 무시하고, 숫자가 4자리 이상이면 숫자만 비교한다
-    ("2026.10.13"과 "2026년 10월 13일"을 같게 본다). 금액은 원 단위로 바꿔 비교한다 ("4,542만원" = "45,420,000원")."""
+    ("2026.10.13"과 "2026년 10월 13일"을 같게 본다. 날짜는 앞자리 0이 없어도 같게 본다). 금액은 원 단위로 바꿔 비교한다 ("4,542만원" = "45,420,000원")."""
     if _compact(expected) in _compact(answer):
         return True
     expected_money = money_values(expected)
     if expected_money and expected_money & money_values(answer):
+        return True
+    expected_dates = date_values(expected)
+    if expected_dates and expected_dates & date_values(answer):
         return True
     digits = _digits(expected)
     return len(digits) >= 4 and digits in _digits(answer)

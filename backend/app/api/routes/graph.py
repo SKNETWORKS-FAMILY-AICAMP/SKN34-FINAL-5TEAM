@@ -4,12 +4,16 @@ GET /graph/status                 노드 · 관계 수 (그래프가 켜져 있�
 GET /graph/listings/{listing_id}  공고 1건의 그래프 이웃: 유형 · 자격 기준 · 특별공급 · 공고문 요건 · 서류 · 같은 지역 공고
 """
 
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db
 from app.models.listing import Listing
 from app.services.graph_store import CYPHER, get_graph_store
+
+logger = logging.getLogger("app.graph")
 
 router = APIRouter(prefix="/graph", tags=["graph"])
 
@@ -32,7 +36,12 @@ def _plain(value):
 
 @router.get("/status")
 def graph_status():
-    return _store().counts()
+    """그래프 DB가 꺼져 있어도 500 대신 연결 안 됨을 알려 준다 (챗봇은 그래프 근거 없이 계속 동작한다)."""
+    try:
+        return {"connected": True, **_store().counts()}
+    except Exception as exc:  # noqa: BLE001 — 연결 실패 · 인증 실패 · 시간 초과 등
+        logger.warning("그래프 상태 조회 실패: %s", exc.__class__.__name__)
+        return {"connected": False, "error": exc.__class__.__name__}
 
 
 @router.get("/listings/{listing_id}")

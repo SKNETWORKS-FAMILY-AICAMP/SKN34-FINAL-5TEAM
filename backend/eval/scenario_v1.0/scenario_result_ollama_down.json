@@ -1,0 +1,142 @@
+{
+ "환경": {
+  "실행 시각": "2026-11-24T01:03:49",
+  "컨테이너 OS": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "Python": "3.11.18",
+  "CPU": "13th Gen Intel(R) Core(TM) i5-1340P",
+  "CPU 코어(컨테이너)": 16,
+  "메모리(컨테이너)": "MemTotal:       16189076 kB",
+  "LLM_MODEL": "exaone3.5:7.8b",
+  "LLM_FAST_MODEL": "cheongyak-sllm",
+  "LLM 시간 제한(초)": 240.0,
+  "인증 필수": true
+ },
+ "소요 시간(분)": 0.1,
+ "요약": {
+  "분류별": {
+   "장애(LLM 중단)": {
+    "케이스": 5,
+    "통과": 4,
+    "실패": 1,
+    "부분": 0
+   }
+  },
+  "전체": {
+   "케이스": 5,
+   "통과": 4,
+   "실패": 1,
+   "부분": 0,
+   "통과율(%)": 80.0
+  }
+ },
+ "성능 목표(ms)": {
+  "health": 500,
+  "listings": 1000,
+  "chat_local": 3000,
+  "chat_quick": 5000,
+  "chat_sllm": 30000,
+  "chat_llm": 120000
+ },
+ "케이스": [
+  {
+   "ID": "FT-001",
+   "단계": "ollama_down",
+   "분류": "장애(LLM 중단)",
+   "우선순위": "P0",
+   "시나리오": "LLM 서버가 꺼진 상태의 용어 질문",
+   "기대 결과": "500 없이 지식 그래프 근거 또는 안내 문구로 답 (source=graph/local)",
+   "실제 결과": "intent=term(0.98) → term_agent / source=local | 계약금은 분양가의 일부를 계약 때 내는 돈입니다. 중도금은 그다음 나누어 내는 돈, 잔금은 입주 때 내는 나머지입니다.",
+   "결과": "통과",
+   "응답 시간(ms)": 292,
+   "질문": "신혼부부 특별공급 자격 기준이 뭐야?",
+   "intent": "term",
+   "agent": "term_agent",
+   "answer_route": null,
+   "source": "local",
+   "trace": "guard → supervisor → load_listing → graph_retrieve → term_agent → finalize",
+   "답변": "계약금은 분양가의 일부를 계약 때 내는 돈입니다. 중도금은 그다음 나누어 내는 돈, 잔금은 입주 때 내는 나머지입니다.",
+   "graph_facts 수": 0,
+   "evidence 수": 0
+  },
+  {
+   "ID": "FT-002",
+   "단계": "ollama_down",
+   "분류": "장애(LLM 중단)",
+   "우선순위": "P0",
+   "시나리오": "LLM 서버가 꺼진 상태의 공고 질문(문의번호)",
+   "기대 결과": "500 없이 값 바로 추출(quick) 또는 찾은 공고 문장을 그대로 보여 줌",
+   "실제 결과": "intent=listing(0.98) → no_evidence / source=local | 이 공고에서 확인되지 않았습니다. 공식 공고문을 보세요.",
+   "결과": "실패",
+   "응답 시간(ms)": 490,
+   "질문": "문의할 수 있는 전화번호가 뭐야?",
+   "intent": "listing",
+   "agent": "no_evidence",
+   "answer_route": null,
+   "source": "local",
+   "trace": "guard → supervisor → load_listing → retrieve → graph_retrieve → no_evidence → finalize",
+   "답변": "이 공고에서 확인되지 않았습니다. 공식 공고문을 보세요.",
+   "graph_facts 수": 0,
+   "evidence 수": 0
+  },
+  {
+   "ID": "FT-003",
+   "단계": "ollama_down",
+   "분류": "장애(LLM 중단)",
+   "우선순위": "P0",
+   "시나리오": "LLM 서버가 꺼진 상태의 공고 질문(제출서류)",
+   "기대 결과": "500 없이 값 바로 추출(quick) 또는 찾은 공고 문장을 그대로 보여 줌",
+   "실제 결과": "intent=listing(0.98) → answer_agent / quick / source=local | 제출서류는 주민등록표등본, 주민등록표초본, 가족관계증명서, 혼인관계증명서, 기본증명서 등이에요 [5]. 전체 목록과 발급 기준은 공고문의 제출서…",
+   "결과": "통과",
+   "응답 시간(ms)": 238,
+   "질문": "신청할 때 제출해야 하는 서류가 뭐야?",
+   "intent": "listing",
+   "agent": "answer_agent",
+   "answer_route": "quick",
+   "source": "local",
+   "trace": "guard → supervisor → load_listing → retrieve → graph_retrieve → answer_agent → finalize",
+   "답변": "제출서류는 주민등록표등본, 주민등록표초본, 가족관계증명서, 혼인관계증명서, 기본증명서 등이에요 [5]. 전체 목록과 발급 기준은 공고문의 제출서류 항목에서 확인하세요.",
+   "graph_facts 수": 3,
+   "evidence 수": 3
+  },
+  {
+   "ID": "FT-004",
+   "단계": "ollama_down",
+   "분류": "장애(LLM 중단)",
+   "우선순위": "P0",
+   "시나리오": "LLM 서버가 꺼진 상태의 공고 질문(자동차)",
+   "기대 결과": "500 없이 값 바로 추출(quick) 또는 찾은 공고 문장을 그대로 보여 줌",
+   "실제 결과": "intent=listing(0.97) → answer_agent / quick / source=local | 자동차 가액 기준은 4,542만 원 이하예요 [5].",
+   "결과": "통과",
+   "응답 시간(ms)": 251,
+   "질문": "자동차 가액 기준은 얼마야?",
+   "intent": "listing",
+   "agent": "answer_agent",
+   "answer_route": "quick",
+   "source": "local",
+   "trace": "guard → supervisor → load_listing → retrieve → graph_retrieve → answer_agent → finalize",
+   "답변": "자동차 가액 기준은 4,542만 원 이하예요 [5].",
+   "graph_facts 수": 3,
+   "evidence 수": 3
+  },
+  {
+   "ID": "FT-005",
+   "단계": "ollama_down",
+   "분류": "장애(LLM 중단)",
+   "우선순위": "P1",
+   "시나리오": "LLM 서버가 꺼진 상태의 무관 질문",
+   "기대 결과": "LLM과 무관하게 off_topic",
+   "실제 결과": "intent=other(0.99) → off_topic / source=local | 청약 공고, 청약 용어, 자격·대출에 대한 질문만 도와드릴 수 있어요. 예: \"접수 기간이 언제야?\", \"중도금이 뭐야?\"",
+   "결과": "통과",
+   "응답 시간(ms)": 97,
+   "질문": "오늘 점심 메뉴 추천해줘",
+   "intent": "other",
+   "agent": "off_topic",
+   "answer_route": null,
+   "source": "local",
+   "trace": "guard → supervisor → off_topic → finalize",
+   "답변": "청약 공고, 청약 용어, 자격·대출에 대한 질문만 도와드릴 수 있어요. 예: \"접수 기간이 언제야?\", \"중도금이 뭐야?\"",
+   "graph_facts 수": 0,
+   "evidence 수": 0
+  }
+ ]
+}

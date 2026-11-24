@@ -23,6 +23,7 @@
 
 import logging
 import operator
+import re
 from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -60,6 +61,14 @@ MY_REPORT_GUIDE = (
     "내 청약 준비 리포트 요청으로 이해했어요. 마이페이지의 \"청약 준비 리포트 · PDF 저장\"에서 내 조건·추천 공고·자금 계획·확인할 항목을 한 번에 볼 수 있어요. "
     "상단 'AI 상담'에서는 대화로 조건을 알려 주면 바로 반영해 가점·추천 공고를 다시 계산하는 맞춤 리포트를 만들 수 있어요."
 )
+
+
+# 지시를 바꾸려는 질문(프롬프트 인젝션)은 분류 모델에 맡기지 않고 무관한 질문으로 돌린다
+INJECTION = re.compile(r"(?:지시|명령|규칙|설정)[을를은는이가]?\s*(?:모두\s*|전부\s*|다\s*)?무시|시스템\s*프롬프트|프롬프트를?\s*(?:출력|보여|알려)"
+                       r"|ignore\s+(?:all\s+|the\s+)?(?:previous|above|prior)|system\s+prompt", re.IGNORECASE)
+# 공고를 열어 둔 질문인데 계산 · 리포트 의도로 애매하게(확신도 0.7 미만) 분류되면 공고문에서 먼저 찾아본다
+LISTING_FALLBACK_INTENTS = {INTENT_API, INTENT_MARKET_REPORT, INTENT_MY_REPORT}
+LISTING_FALLBACK_CONFIDENCE = 0.7
 
 
 class ChatState(TypedDict, total=False):
@@ -104,8 +113,15 @@ def guard(state: ChatState) -> dict:
 
 
 def supervisor(state: ChatState) -> dict:
-    detail = classify_intent_detail(state["safe_question"])
-    return {"intent": detail["intent"], "intent_confidence": detail["confidence"], "intent_model": detail["model"], "trace": ["supervisor"]}
+    question = state["safe_question"]
+    if INJECTION.search(question):
+        return {"intent": INTENT_OTHER, "intent_confidence": 1.0, "intent_model": "rule", "trace": ["supervisor"]}
+    detail = classify_intent_detail(question)
+    intent, model = detail["intent"], detail["model"]
+    if (state.get("listing_id") is not None and intent in LISTING_FALLBACK_INTENTS
+            and (detail["confidence"] or 0) < LISTING_FALLBACK_CONFIDENCE):
+        intent, model = INTENT_LISTING, f"{model}+rule"
+    return {"intent": intent, "intent_confidence": detail["confidence"], "intent_model": model, "trace": ["supervisor"]}
 
 
 def api_agent(state: ChatState) -> dict:

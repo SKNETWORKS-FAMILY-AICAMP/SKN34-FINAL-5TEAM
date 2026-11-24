@@ -19,6 +19,7 @@
 | 모델 배포 | 화면설계서 · 시스템 구성도 (10/30) | 화면 프로토타입 `frontend/public/prototype/`, Docker 실행 환경 |
 | 데이터 전처리 | 학습한 ML/DL 모델 (4주차, 11/13) | 모델 파일 `backend/models/` (사용법 [`backend/models/README.md`](backend/models/README.md)), 학습 · 추론 코드 `backend/app/services/`, 학습 · 평가 스크립트 `backend/scripts/`, 시험 데이터 `backend/eval/` |
 | 모델링 및 평가 | LLM 활용 소프트웨어 · 자체 sLLM (5주차, 11/20) | 챗봇 흐름 `backend/app/services/chat_graph.py` (Vector `vector_store.py` · Graph `graph_*.py` · Hybrid RAG `listing_rag.py` · 최종 응답 `answer_router.py`), API `backend/app/api/routes/chat.py`, 자체 sLLM [`backend/sllm/`](backend/sllm/README.md), 채점 `backend/scripts/eval_llm_answers.py` · `backend/eval/` |
+| 모델링 및 평가 | 멀티 에이전트 테스트 계획 및 결과 보고서 · sLLM 평가 (6주차, 11/27) | 시나리오 테스트 `backend/scripts/run_scenarios.py` (기능 · 멀티 에이전트 · 외부 연동 · 예외 · 장애 · 성능, 예상 vs 실제), 결과 `backend/eval/scenario_result_*.json` (1차 `scenario_v1.0/`), 에이전트 · 검색 단위 테스트 `backend/tests/test_chat_graph.py` · `test_listing_rag.py` · `test_graph.py` · `test_llm_client.py` (기능 · 인증 케이스가 부르는 회원 · 추천 등 웹 API는 웹 애플리케이션 단계에서 추가, 결과 JSON은 전체 시스템에서 실행한 결과) |
 
 다음 주차에 추가하는 것: 추천·대출·진단 등 웹앱 API(3주차~), 데이터 전처리·ML/DL 학습(3~4주차), 벡터DB·RAG(4주차), LLM 에이전트(5주차), 영어 화면 번역.
 그래서 지금 화면은 디자인과 흐름을 보여 주는 단계이고, 서버 데이터가 필요한 부분(공고·추천·대출·AI 답변)은 비어 있거나 오류 안내가 나온다. 백엔드는 `/health`와 데이터 수집 스케줄러만 동작한다.

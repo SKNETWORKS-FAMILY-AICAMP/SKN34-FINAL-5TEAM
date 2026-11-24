@@ -1,0 +1,93 @@
+{
+ "환경": {
+  "실행 시각": "2026-11-24T02:36:56",
+  "컨테이너 OS": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "Python": "3.11.18",
+  "CPU": "13th Gen Intel(R) Core(TM) i5-1340P",
+  "CPU 코어(컨테이너)": 16,
+  "메모리(컨테이너)": "MemTotal:       16189076 kB",
+  "LLM_MODEL": "exaone3.5:7.8b",
+  "LLM_FAST_MODEL": "cheongyak-sllm",
+  "LLM 시간 제한(초)": 240.0,
+  "인증 필수": true
+ },
+ "소요 시간(분)": 1.0,
+ "요약": {
+  "분류별": {
+   "장애(그래프 DB 중단)": {
+    "케이스": 3,
+    "통과": 3,
+    "실패": 0,
+    "부분": 0
+   }
+  },
+  "전체": {
+   "케이스": 3,
+   "통과": 3,
+   "실패": 0,
+   "부분": 0,
+   "통과율(%)": 100.0
+  }
+ },
+ "성능 목표(ms)": {
+  "health": 500,
+  "listings": 1000,
+  "chat_local": 3000,
+  "chat_quick": 5000,
+  "chat_sllm": 30000,
+  "chat_llm": 120000
+ },
+ "케이스": [
+  {
+   "ID": "FT-101",
+   "단계": "neo4j_down",
+   "분류": "장애(그래프 DB 중단)",
+   "우선순위": "P1",
+   "시나리오": "그래프 DB가 꺼진 상태의 상태 조회",
+   "기대 결과": "500 대신 연결 안 됨 표시",
+   "실제 결과": "200 {\"connected\":false,\"error\":\"ValueError\"}",
+   "결과": "통과",
+   "응답 시간(ms)": 5028
+  },
+  {
+   "ID": "FT-102",
+   "단계": "neo4j_down",
+   "분류": "장애(그래프 DB 중단)",
+   "우선순위": "P0",
+   "시나리오": "그래프 DB가 꺼진 상태의 용어 질문",
+   "기대 결과": "500 없이 그래프 근거 없이도 답 (graph_facts 0개)",
+   "실제 결과": "intent=term(0.98) → term_agent / source=llm | 행복주택은 젊은 층이나 저소득층, 신혼부부 등 특정 자격 요건을 충족하는 사람들을 위해 제공되는 주거 지원 정책입니다. 주로 저렴한 임대료로 안…",
+   "결과": "통과",
+   "응답 시간(ms)": 53657,
+   "질문": "행복주택이 뭐야?",
+   "intent": "term",
+   "agent": "term_agent",
+   "answer_route": null,
+   "source": "llm",
+   "trace": "guard → supervisor → load_listing → graph_retrieve → term_agent → finalize",
+   "답변": "행복주택은 젊은 층이나 저소득층, 신혼부부 등 특정 자격 요건을 충족하는 사람들을 위해 제공되는 주거 지원 정책입니다. 주로 저렴한 임대료로 안정적인 주거 환경을 제공하여 생활 안정을 돕는 것을 목표로 합니다. 구체적인 조건과 지원 내용은 각 지역 공고나 한국토지주택공사(LH), 한국수력공사 등 관련 기관의 안내를 통해 확인하실 수 있습니다. 자세한 내용이 궁금하시다면 해당 공고를 직접 확인해 보시는 것을 추천드립니다.",
+   "graph_facts 수": 0,
+   "evidence 수": 0
+  },
+  {
+   "ID": "FT-103",
+   "단계": "neo4j_down",
+   "분류": "장애(그래프 DB 중단)",
+   "우선순위": "P0",
+   "시나리오": "그래프 DB가 꺼진 상태의 공고 질문(문의번호)",
+   "기대 결과": "500 없이 공고문 검색 근거만으로 답",
+   "실제 결과": "intent=listing(0.98) → answer_agent / quick / source=local | 문의 전화번호는 1600-1004예요 [1].",
+   "결과": "통과",
+   "응답 시간(ms)": 369,
+   "질문": "문의할 수 있는 전화번호가 뭐야?",
+   "intent": "listing",
+   "agent": "answer_agent",
+   "answer_route": "quick",
+   "source": "local",
+   "trace": "guard → supervisor → load_listing → retrieve → graph_retrieve → answer_agent → finalize",
+   "답변": "문의 전화번호는 1600-1004예요 [1].",
+   "graph_facts 수": 0,
+   "evidence 수": 3
+  }
+ ]
+}

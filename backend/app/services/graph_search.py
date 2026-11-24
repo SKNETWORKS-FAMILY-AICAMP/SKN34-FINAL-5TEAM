@@ -138,27 +138,32 @@ def concept_facts(question: str) -> list[str]:
     if store is None:
         return []
     focus = question_focus(question)
-    try:
-        facts: list[str] = []
-        by_label: dict[str, list[str]] = {}
-        for label, name in concepts:
-            by_label.setdefault(label, []).append(name)
-        for t in store.run("housing_type_detail", names=by_label.get("HousingType", [])):
-            facts.append(f"[제도] {t['name']}: {t['category']} · {t['summary']} (지금 접수 중인 공고 {t['open_listings']}건)")
-            facts += _criteria_lines(t["name"], t["criteria"], focus)
-        for s in store.run("special_supply_detail", names=by_label.get("SpecialSupply", [])):
-            facts += _criteria_lines(f"{s['name']} 특별공급", s["criteria"], focus - {"special", "documents"})
-            if s["documents"]:
-                facts.append(f"[흔한 서류] {s['name']} 특별공급: {', '.join(s['documents'])} (실제 목록은 공고문 기준)")
-            open_now = store.run("open_listings_for_special", name=s["name"], limit=3)
-            if open_now:
-                facts.append(f"[접수 중 공고] {s['name']} 특별공급: " + ", ".join(f"{o['title']}({o['region'] or '-'})" for o in open_now))
-        for c in store.run("category_detail", names=by_label.get("SupplyCategory", [])):
-            facts.append(f"[제도] {c['name']}: {c['summary']} — 주택 유형 {', '.join(c['housing_types'])}")
-        return _dedupe(facts)[:MAX_FACTS]
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("그래프 개념 검색 실패: %s", exc.__class__.__name__)
-        return []
+    by_label: dict[str, list[str]] = {}
+    for label, name in concepts:
+        by_label.setdefault(label, []).append(name)
+
+    def run(query: str, **params) -> list:
+        """조회 하나가 실패해도 나머지 근거는 살린다 (예전에는 하나만 실패해도 근거가 0개가 됐다)."""
+        try:
+            return store.run(query, **params)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("그래프 개념 검색 실패 (%s): %s", query, exc.__class__.__name__)
+            return []
+
+    facts: list[str] = []
+    for t in run("housing_type_detail", names=by_label.get("HousingType", [])):
+        facts.append(f"[제도] {t['name']}: {t['category']} · {t['summary']} (지금 접수 중인 공고 {t['open_listings']}건)")
+        facts += _criteria_lines(t["name"], t["criteria"], focus)
+    for s in run("special_supply_detail", names=by_label.get("SpecialSupply", [])):
+        facts += _criteria_lines(f"{s['name']} 특별공급", s["criteria"], focus - {"special", "documents"})
+        if s["documents"]:
+            facts.append(f"[흔한 서류] {s['name']} 특별공급: {', '.join(s['documents'])} (실제 목록은 공고문 기준)")
+        open_now = run("open_listings_for_special", name=s["name"], limit=3)
+        if open_now:
+            facts.append(f"[접수 중 공고] {s['name']} 특별공급: " + ", ".join(f"{o['title']}({o['region'] or '-'})" for o in open_now))
+    for c in run("category_detail", names=by_label.get("SupplyCategory", [])):
+        facts.append(f"[제도] {c['name']}: {c['summary']} — 주택 유형 {', '.join(c['housing_types'])}")
+    return _dedupe(facts)[:MAX_FACTS]
 
 
 def _dedupe(lines: list[str]) -> list[str]:
