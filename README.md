@@ -21,8 +21,8 @@ SK네트웍스 Family AI 캠프 34기 5팀 · All in Home · 2026.10.19 ~ 12.08
 ## 2. 설치 및 실행 방법
 
 ```bash
-git clone https://github.com/JiYoon241111/cheongyak-archive.git
-cd cheongyak-archive
+git clone https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-FINAL-5TEAM.git
+cd SKN34-FINAL-5TEAM
 cp backend/.env.example backend/.env          # API 키 입력 (아래 표)
 docker compose --profile llm up -d --build    # DB · 백엔드 · 화면 · LLM 실행
 ```
